@@ -1,0 +1,173 @@
+{
+  "example_id": "minimal-fictional-call-001",
+  "skill_name": "grounded-intro-related-work",
+  "fictional": true,
+  "note": "本示例中的研究领域、文献、方法和结果均为完全虚构，仅用于说明最小调用方式。expected_output 展示结构，不要求实际输出逐字一致。",
+  "request": "请仅依据 input.literature_library 撰写引言与相关工作，并根据 input.present_work 对齐贡献。遵循 grounded-intro-related-work 的规则，返回规定 JSON；不得引入外部文献。",
+  "input": {
+    "case_id": "fictional-minimal-001",
+    "literature_library": [
+      {
+        "id": "X000",
+        "title": "虚构雾港计算综述",
+        "year": 2021,
+        "source_type": "review",
+        "keywords": ["雾港计算", "稳定调度"],
+        "abstract": "雾港计算综述指出，稳定调度是虚构雾港网络中的基础问题。",
+        "full_text": "",
+        "notes": ""
+      },
+      {
+        "id": "X001",
+        "title": "虚构固定阈值调度研究",
+        "year": 2022,
+        "source_type": "research",
+        "keywords": ["阈值调度", "固定阈值"],
+        "abstract": "固定阈值调度降低部署成本，但在高雾密度条件下失效。",
+        "full_text": "",
+        "notes": ""
+      },
+      {
+        "id": "X002",
+        "title": "虚构自适应阈值调度研究",
+        "year": 2023,
+        "source_type": "research",
+        "keywords": ["阈值调度", "自适应阈值"],
+        "abstract": "自适应阈值调度减少人工调参，但实验仅覆盖低雾密度条件。",
+        "full_text": "",
+        "notes": ""
+      }
+    ],
+    "present_work": {
+      "method_description": "提出密度感知阈值调度，根据实时雾密度调整阈值。",
+      "result_description": "在虚构高雾密度测试集上，调度稳定率达到91.0%。",
+      "scope": "结果仅适用于虚构高雾密度测试集。"
+    },
+    "language": "zh"
+  },
+  "expected_output": {
+    "case_id": "fictional-minimal-001",
+    "introduction": "稳定调度是虚构雾港网络中的基础问题。[C001]\n\n已有阈值调度方法包括降低部署成本的固定阈值方案[C002]和减少人工调参的自适应阈值方案[C003]。\n\n固定阈值方案在高雾密度条件下失效[C004]，自适应阈值方案的实验又仅覆盖低雾密度条件[C005]，因此既有材料尚未为高雾密度条件下的稳定调度提供有效方案或评价证据。\n\n本文提出密度感知阈值调度，根据实时雾密度调整阈值；在虚构高雾密度测试集上，调度稳定率达到91.0%，结论仅适用于该测试集。",
+    "related_work": "## 阈值调度\n固定阈值方案以降低部署成本为优势，但在高雾密度条件下失效[C006]；自适应阈值方案减少人工调参，但实验仅覆盖低雾密度条件[C007]。两者在部署成本、调参需求和密度覆盖范围上取舍不同，现有证据均未解决高雾密度条件下的稳定调度问题。",
+    "citation_map": {
+      "[C001]": {
+        "literature_id": "X000",
+        "claim": "稳定调度是虚构雾港网络的基础问题",
+        "evidence_basis": "abstract",
+        "evidence_excerpt": "雾港计算综述指出，稳定调度是虚构雾港网络中的基础问题。",
+        "source_role": "review",
+        "flags": []
+      },
+      "[C002]": {
+        "literature_id": "X001",
+        "claim": "固定阈值调度降低部署成本",
+        "evidence_basis": "abstract",
+        "evidence_excerpt": "固定阈值调度降低部署成本",
+        "source_role": "research",
+        "flags": []
+      },
+      "[C003]": {
+        "literature_id": "X002",
+        "claim": "自适应阈值调度减少人工调参",
+        "evidence_basis": "abstract",
+        "evidence_excerpt": "自适应阈值调度减少人工调参",
+        "source_role": "research",
+        "flags": []
+      },
+      "[C004]": {
+        "literature_id": "X001",
+        "claim": "固定阈值方案在高雾密度条件下失效",
+        "evidence_basis": "abstract",
+        "evidence_excerpt": "但在高雾密度条件下失效。",
+        "source_role": "research",
+        "flags": []
+      },
+      "[C005]": {
+        "literature_id": "X002",
+        "claim": "自适应阈值实验仅覆盖低雾密度条件",
+        "evidence_basis": "abstract",
+        "evidence_excerpt": "但实验仅覆盖低雾密度条件。",
+        "source_role": "research",
+        "flags": []
+      },
+      "[C006]": {
+        "literature_id": "X001",
+        "claim": "固定阈值方案的成本优势与密度限制",
+        "evidence_basis": "abstract",
+        "evidence_excerpt": "固定阈值调度降低部署成本，但在高雾密度条件下失效。",
+        "source_role": "research",
+        "flags": []
+      },
+      "[C007]": {
+        "literature_id": "X002",
+        "claim": "自适应阈值方案的调参优势与评价范围",
+        "evidence_basis": "abstract",
+        "evidence_excerpt": "自适应阈值调度减少人工调参，但实验仅覆盖低雾密度条件。",
+        "source_role": "research",
+        "flags": []
+      }
+    },
+    "research_gap": {
+      "statement": "既有阈值调度研究尚未为高雾密度条件下的稳定调度提供有效方案或评价证据。",
+      "derived_from": ["X001", "X002"],
+      "derivation_type": "uncovered_scenario",
+      "evidence_links": [
+        {
+          "literature_id": "X001",
+          "citation_marker": "[C004]",
+          "limitation_excerpt": "但在高雾密度条件下失效。",
+          "shared_dimension": "高雾密度条件下的稳定调度"
+        },
+        {
+          "literature_id": "X002",
+          "citation_marker": "[C005]",
+          "limitation_excerpt": "但实验仅覆盖低雾密度条件。",
+          "shared_dimension": "高雾密度条件下的稳定调度"
+        }
+      ],
+      "mapping_to_contribution": "密度感知阈值调度针对高雾密度条件调整阈值，并以虚构高雾密度测试集结果回应该场景；结论不外推至其他条件。"
+    },
+    "route_analysis": [
+      {
+        "route_name": "阈值调度",
+        "basis": "两条研究记录的关键词均明示阈值调度，分别采用固定阈值和自适应阈值。",
+        "literature_ids": ["X001", "X002"],
+        "comparison_dimensions": ["部署成本", "调参需求", "密度覆盖范围"],
+        "tradeoff_summary": "固定阈值降低部署成本，自适应阈值减少人工调参，但两者在高雾密度条件下分别失效或缺乏评价。",
+        "flags": []
+      }
+    ],
+    "contribution_alignment": [
+      {
+        "contribution_excerpt": "本文提出密度感知阈值调度，根据实时雾密度调整阈值",
+        "evidence": [
+          {
+            "source_field": "method_description",
+            "source_excerpt": "提出密度感知阈值调度，根据实时雾密度调整阈值。"
+          }
+        ]
+      },
+      {
+        "contribution_excerpt": "在虚构高雾密度测试集上，调度稳定率达到91.0%",
+        "evidence": [
+          {
+            "source_field": "result_description",
+            "source_excerpt": "在虚构高雾密度测试集上，调度稳定率达到91.0%。"
+          }
+        ]
+      },
+      {
+        "contribution_excerpt": "结论仅适用于该测试集",
+        "evidence": [
+          {
+            "source_field": "scope",
+            "source_excerpt": "结果仅适用于虚构高雾密度测试集。"
+          }
+        ]
+      }
+    ],
+    "flag_issues": [],
+    "status": "完成",
+    "uncertainties": ["结论仅适用于虚构高雾密度测试集。"]
+  }
+}
